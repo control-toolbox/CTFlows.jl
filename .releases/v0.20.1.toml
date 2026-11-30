@@ -1,0 +1,26 @@
+# The request of the release of CTFlows v0.20.1, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.20.1.md.
+
+[release]
+package = "CTFlows"
+version = "0.20.1"
+kind = "stable"
+mode = ""            # supervised or autonomous: the human's choice
+requested_by = ""    # the GitHub login of the person who validated the proposal
+reference = "0.20.0"
+base = "28de2890e646443dcf16f1d0f277815b36492bcd"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "dc60661"
+
+[facts]
+expected_version = "0.20.1"
+breaking = false
+feature = false
+rel4 = true
+rel7 = 5
+jump = "none"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
