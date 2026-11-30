@@ -6,8 +6,8 @@
 package = "CTFlows"
 version = "0.20.1"
 kind = "stable"
-mode = ""            # supervised or autonomous: the human's choice
-requested_by = ""    # the GitHub login of the person who validated the proposal
+mode = "autonomous"            # supervised or autonomous: the human's choice
+requested_by = "ocots"    # the GitHub login of the person who validated the proposal
 reference = "0.20.0"
 base = "28de2890e646443dcf16f1d0f277815b36492bcd"
 
