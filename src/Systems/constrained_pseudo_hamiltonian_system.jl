@@ -82,7 +82,7 @@ $(TYPEDSIGNATURES)
 Return the constrained pseudo-Hamiltonian `H(t,x,p,u,μ,v)` of a
 `ConstrainedPseudoHamiltonianSystem`, with the control and the multiplier as explicit
 arguments. The same object is returned in the `:total` mode, see
-[`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+[`CTBase.Data.pseudo_hamiltonian`](@extref).
 
 See also: [`CTFlows.Systems.ConstrainedPseudoHamiltonianSystem`](@extref).
 """
@@ -123,7 +123,7 @@ Return the Hamiltonian of a `ConstrainedPseudoHamiltonianSystem`, the
 `h(t,x,p,v) = H(t,x,p,u(t,x,p,v),μ(t,x,p,v),v)`, **including** the constraint terms.
 The same object is returned in the `:total` mode.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.multiplier`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.multiplier`](@extref).
 """
 function Data.hamiltonian(sys::ConstrainedPseudoHamiltonianSystem)
     return Data.ComposedConstrainedHamiltonian(sys.h, sys.law, sys.μ)

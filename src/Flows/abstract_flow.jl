@@ -346,7 +346,7 @@ $(TYPEDSIGNATURES)
 Return the pseudo-Hamiltonian `H̃(t, x, p, u, v)` underlying a Hamiltonian flow, when
 available — i.e. when the flow was built from a pseudo-Hamiltonian (or an OCP) and a
 control law, in either the `:partial` or the `:total` mode. Delegates to
-[`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+[`CTBase.Data.pseudo_hamiltonian`](@extref).
 
 # Throws
 - `CTBase.Exceptions.IncorrectArgument`: for a flow that carries no control law.
@@ -366,7 +366,7 @@ control law. Delegates to [`CTBase.Data.control_law`](@extref).
 # Throws
 - `CTBase.Exceptions.IncorrectArgument`: for a flow that carries no control law.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref).
 """
 function Systems.control_law(f::AbstractFlow)
     return Systems.control_law(system(f))
@@ -407,7 +407,7 @@ Hamiltonian flow (differentiated at fixed control), when available. Delegates to
 [`CTFlows.Systems.pseudo_hamiltonian_gradient`](@extref); the `ad_backend` keyword
 (default: the system's backend) selects the AD backend.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.pseudo_variable_gradient`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.pseudo_variable_gradient`](@extref).
 """
 function Systems.pseudo_hamiltonian_gradient(f::AbstractFlow; kwargs...)
     return Systems.pseudo_hamiltonian_gradient(system(f); kwargs...)
