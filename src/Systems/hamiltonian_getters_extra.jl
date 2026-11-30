@@ -59,7 +59,7 @@ mode (wrapping a [`CTBase.Data.ComposedHamiltonian`](@extref) or a
 - `CTBase.Exceptions.IncorrectArgument`: if the system wraps a plain Hamiltonian with
   no associated control law.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref).
 """
 function Data.control_law(sys::HamiltonianSystem)
     h = sys.h
@@ -86,7 +86,7 @@ of a constrained flow (wrapping a [`CTBase.Data.ComposedConstrainedHamiltonian`]
 # Throws
 - `CTBase.Exceptions.IncorrectArgument`: if the system is not a constrained flow.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref).
 """
 function Data.multiplier(sys::HamiltonianSystem)
     h = sys.h
@@ -401,7 +401,7 @@ end
 $(TYPEDSIGNATURES)
 
 Return the gradient functor of the pseudo-Hamiltonian returned by
-[`CTFlows.Systems.pseudo_hamiltonian`](@extref)`(sys)`, differentiated at **fixed control**:
+[`CTBase.Data.pseudo_hamiltonian`](@extref)`(sys)`, differentiated at **fixed control**:
 
 - unconstrained flow: a [`CTFlows.Systems.PseudoHamiltonianGradient`](@extref)
   `(t, x, p, u, v) -> (∂H̃/∂x, ∂H̃/∂p)`;
@@ -415,7 +415,7 @@ Available for a `PseudoHamiltonianSystem`, a `ConstrainedPseudoHamiltonianSystem
 
 The `ad_backend` keyword selects the AD backend (default: the system's own backend).
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.pseudo_variable_gradient`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.pseudo_variable_gradient`](@extref).
 """
 function pseudo_hamiltonian_gradient(
     sys::Union{
@@ -430,7 +430,7 @@ end
 $(TYPEDSIGNATURES)
 
 Return the variable-gradient functor of the pseudo-Hamiltonian returned by
-[`CTFlows.Systems.pseudo_hamiltonian`](@extref)`(sys)`, at **fixed control**: a
+[`CTBase.Data.pseudo_hamiltonian`](@extref)`(sys)`, at **fixed control**: a
 [`CTFlows.Systems.PseudoHamiltonianVariableGradient`](@extref) `(t, x, p, u, v) -> ∂H̃/∂v`,
 or, on a constrained flow, a
 [`CTFlows.Systems.ConstrainedPseudoHamiltonianVariableGradient`](@extref)

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🐛 Bug Fixes
+
+- The docstrings link to `pseudo_hamiltonian` as `CTBase.Data.pseudo_hamiltonian`, the name recorded in the CTBase and CTModels inventories, instead of the unresolved `CTFlows.Systems.pseudo_hamiltonian` ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+
 ## [0.20.0] - 2026-11-26
 
 ### 💥 Breaking Changes

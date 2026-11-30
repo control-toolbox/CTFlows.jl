@@ -69,7 +69,7 @@ $(TYPEDSIGNATURES)
 
 Return the control law `u(t,x,p,v)` of a `PseudoHamiltonianSystem`.
 
-See also: [`CTFlows.Systems.PseudoHamiltonianSystem`](@extref), [`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+See also: [`CTFlows.Systems.PseudoHamiltonianSystem`](@extref), [`CTBase.Data.pseudo_hamiltonian`](@extref).
 """
 Data.control_law(sys::PseudoHamiltonianSystem) = sys.law
 
@@ -89,7 +89,7 @@ Return the true Hamiltonian of a `PseudoHamiltonianSystem` — the
 [`CTBase.Data.ComposedHamiltonian`](@extref) `H(t,x,p,v) = H̃(t,x,p,u(t,x,p,v),v)`
 obtained by eliminating the control with the feedback law. Built on the fly.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.HamiltonianSystem`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.HamiltonianSystem`](@extref).
 """
 function Data.hamiltonian(sys::PseudoHamiltonianSystem)
     return Data.ComposedHamiltonian(sys.h̃, sys.law)

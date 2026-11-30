@@ -113,7 +113,7 @@ Fallback: the system carries no control law.
 # Throws
 - `CTBase.Exceptions.IncorrectArgument`: always, naming the accessor to use instead.
 
-See also: [`CTFlows.Systems.pseudo_hamiltonian`](@extref).
+See also: [`CTBase.Data.pseudo_hamiltonian`](@extref).
 """
 Data.control_law(sys::AbstractSystem) = _unavailable(:control_law, "control law", sys)
 
