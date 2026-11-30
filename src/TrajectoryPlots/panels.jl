@@ -22,6 +22,18 @@ end
 """
 $(TYPEDSIGNATURES)
 
+The defaults of every curve drawn from a trajectory: a line width of 2, as in CTModels.
+
+They go to the `defaults` of the panels, apart from the group style of the user
+(`state_style`, …), so that the backend applies the precedence of CTBase:
+`defaults < keywords of plot < group style`. `plot(sol; linewidth=3)` overrides the width
+of 2, `state_style=(linewidth=4,)` overrides both.
+"""
+_series_defaults() = (linewidth=2,)
+
+"""
+$(TYPEDSIGNATURES)
+
 Sample a callable `f` over the times `ts` into an `(n_times × n_components)` matrix. A scalar
 (1-D) and a vector-valued `f` are handled alike.
 """
@@ -139,7 +151,14 @@ the switching times drawn as vertical segments.
 function _state_panel(sol, ts, style::NamedTuple; connect::Bool=true)
     M = _sample(Trajectories.state(sol), ts)
     T, M = _spliced_samples(sol, ts, M, :state; connect=connect)
-    return Plotting.Panel(T, M; title="state", labels=_state_names(sol, size(M, 2)), style)
+    return Plotting.Panel(
+        T,
+        M;
+        title="state",
+        labels=_state_names(sol, size(M, 2)),
+        style,
+        defaults=_series_defaults(),
+    )
 end
 
 """
@@ -154,7 +173,7 @@ function _costate_panel(sol, ts, style::NamedTuple; state_shown::Bool, connect::
     T, M = _spliced_samples(sol, ts, M, :costate; connect=connect)
     n = size(M, 2)
     labels = state_shown ? fill("", n) : _gen_names("p", n)
-    return Plotting.Panel(T, M; title="costate", labels, style)
+    return Plotting.Panel(T, M; title="costate", labels, style, defaults=_series_defaults())
 end
 
 """
@@ -189,7 +208,9 @@ function _control_panel(sol, ts, control::Symbol, style::NamedTuple; connect::Bo
             ),
         )
     end
-    return Plotting.Panel(T, data; title="control", labels, style)
+    return Plotting.Panel(
+        T, data; title="control", labels, style, defaults=_series_defaults()
+    )
 end
 
 """

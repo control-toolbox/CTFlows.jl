@@ -141,6 +141,22 @@ function test_makie_extension()
             Test.@test TrajectoryPlots isa Module
         end
 
+        Test.@testset "linewidth: default < plot keyword < group style (CTBase#672)" begin
+            function widths(f)
+                return [
+                    pl.linewidth[] for ax in f.content if ax isa Makie.Axis for
+                    pl in ax.scene.plots if pl isa Union{Makie.Lines,Makie.Stairs}
+                ]
+            end
+            for sol in (_vf_traj2(), _ham_traj(), _ctrl_traj())
+                Test.@test !isempty(widths(Makie.plot(sol)))
+                Test.@test all(==(2), widths(Makie.plot(sol)))
+                Test.@test all(==(3), widths(Makie.plot(sol; linewidth=3)))
+            end
+            f = Makie.plot(_vf_traj2(); linewidth=3, state_style=(linewidth=4,))
+            Test.@test all(==(4), widths(f))
+        end
+
         Test.@testset "case layer -> Makie axis count" begin
             # one `Makie.Axis` per leaf of the backend-free figure the case layer builds
             for sol in (_vf_traj(), _vf_traj2(), _ham_traj(), _ham_traj2(), _ctrl_traj())

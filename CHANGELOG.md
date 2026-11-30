@@ -7,9 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ New Features
+
+- **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** (CTBase#672). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
+
 ### 🐛 Bug Fixes
 
 - The docstrings link to `pseudo_hamiltonian` as `CTBase.Data.pseudo_hamiltonian`, the name recorded in the CTBase and CTModels inventories, instead of the unresolved `CTFlows.Systems.pseudo_hamiltonian` ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+
+### 🧪 Testing
+
+- The Plots and Makie extension tests check the precedence of the line width: default of 2 < keyword of `plot` < `*_style`.
+
+### 📦 Dependencies
+
+- CTBase `0.30.16`, for the `defaults` of `Plotting.Panel`.
 
 ## [0.20.0] - 2026-11-26
 

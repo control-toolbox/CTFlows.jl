@@ -186,6 +186,46 @@ function test_plots_extension()
                 )
                 Test.@test placement2 == :paired
             end
+
+            Test.@testset "panels: linewidth 2 as a default, apart from the user style" begin
+                _, panels, _ = TrajectoryPlots._panels(
+                    _ham_traj(),
+                    (:state, :costate);
+                    control=:components,
+                    state_style=(color=:red,),
+                    costate_style=NamedTuple(),
+                    control_style=NamedTuple(),
+                )
+                Test.@test all(p -> p.defaults == (linewidth=2,), panels)
+                Test.@test panels[1].style == (color=:red,)
+                Test.@test panels[2].style == NamedTuple()
+                _, cpanels, _ = TrajectoryPlots._panels(
+                    _ctrl_traj(),
+                    (:state, :control);
+                    control=:all,
+                    state_style=NamedTuple(),
+                    costate_style=NamedTuple(),
+                    control_style=NamedTuple(),
+                )
+                Test.@test all(p -> p.defaults == (linewidth=2,), cpanels)
+            end
+        end
+
+        # ----------------------------------------------------------------------
+        # Precedence of the curve attributes (CTBase#672):
+        # defaults (linewidth 2) < keywords of plot < *_style
+        # ----------------------------------------------------------------------
+        Test.@testset "linewidth: default < plot keyword < group style" begin
+            # Plots stores the switching / time lines as `:straightline` series
+            curves(p) = [s for s in p.series_list if s[:seriestype] !== :straightline]
+            widths(p) = [s[:linewidth] for s in curves(p)]
+            for sol in (_vf_traj2(), _ham_traj(), _ctrl_traj())
+                Test.@test !isempty(curves(Plots.plot(sol)))
+                Test.@test all(==(2), widths(Plots.plot(sol)))
+                Test.@test all(==(3), widths(Plots.plot(sol; linewidth=3)))
+            end
+            p = Plots.plot(_vf_traj2(); linewidth=3, state_style=(linewidth=4,))
+            Test.@test all(==(4), widths(p))
         end
 
         # ----------------------------------------------------------------------
