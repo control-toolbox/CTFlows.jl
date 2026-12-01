@@ -3,6 +3,11 @@
 This file lists breaking and near-breaking changes in CTFlows.jl since the last
 stable baseline, [0.8.23](CHANGELOG.md#0823---2026-04-06).
 
+## Non-breaking note (Unreleased)
+
+- **`ad_backend=` takes both forms** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)): a `Flow` accepts a ready-built AD backend strategy, used as its backend, and the getters of a system accept an ADTypes value, wrapped in a CPU strategy. **No breaking change**: these calls raised an error before; every call that worked gives the same result. The compat on CTBase requires `0.30.17`; no migration required.
+- **Line width of the curves of a trajectory**: see the CHANGELOG entry (CTBase#672). **No breaking change**.
+
 ## Non-breaking note (0.20.1)
 
 - **Documentation only**: the `@extref` links to `pseudo_hamiltonian` resolve in the published

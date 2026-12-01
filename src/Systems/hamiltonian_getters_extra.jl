@@ -368,15 +368,16 @@ Return a [`CTFlows.Systems.HamiltonianGradient`](@extref) functor `(t, x, p, v) 
 
 The `ad_backend` keyword selects the AD backend used to differentiate; it defaults to
 the system's own backend but can be overridden (e.g. to use reverse mode for the
-gradient).
+gradient): a strategy, or an ADTypes backend wrapped in a CPU strategy by
+[`CTBase.Differentiation.as_ad_backend`](@extref).
 
 See also: [`CTFlows.Systems.hamiltonian`](@extref), [`CTFlows.Systems.variable_gradient`](@extref).
 """
 function hamiltonian_gradient(
     sys::Union{HamiltonianSystem,PseudoHamiltonianSystem};
-    ad_backend::Differentiation.AbstractADBackend=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
 )
-    return HamiltonianGradient(hamiltonian(sys), ad_backend)
+    return HamiltonianGradient(hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
 end
 
 """
@@ -386,15 +387,17 @@ Return a [`CTFlows.Systems.HamiltonianVariableGradient`](@extref) functor `(t, x
 ∂H/∂v` for the true Hamiltonian of an AD-backed Hamiltonian system — the same quantity
 (before negation) that drives the augmented variable-costate equation `ṗv = -∂H/∂v`.
 
-The `ad_backend` keyword selects the AD backend (default: the system's own backend).
+The `ad_backend` keyword selects the AD backend (default: the system's own backend): a
+strategy, or an ADTypes backend wrapped in a CPU strategy by
+[`CTBase.Differentiation.as_ad_backend`](@extref).
 
 See also: [`CTFlows.Systems.hamiltonian_gradient`](@extref).
 """
 function variable_gradient(
     sys::Union{HamiltonianSystem,PseudoHamiltonianSystem};
-    ad_backend::Differentiation.AbstractADBackend=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
 )
-    return HamiltonianVariableGradient(hamiltonian(sys), ad_backend)
+    return HamiltonianVariableGradient(hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
 end
 
 """
@@ -413,7 +416,9 @@ Return the gradient functor of the pseudo-Hamiltonian returned by
 Available for a `PseudoHamiltonianSystem`, a `ConstrainedPseudoHamiltonianSystem`, and a
 `:total` `HamiltonianSystem` built from a control law.
 
-The `ad_backend` keyword selects the AD backend (default: the system's own backend).
+The `ad_backend` keyword selects the AD backend (default: the system's own backend): a
+strategy, or an ADTypes backend wrapped in a CPU strategy by
+[`CTBase.Differentiation.as_ad_backend`](@extref).
 
 See also: [`CTBase.Data.pseudo_hamiltonian`](@extref), [`CTFlows.Systems.pseudo_variable_gradient`](@extref).
 """
@@ -421,9 +426,9 @@ function pseudo_hamiltonian_gradient(
     sys::Union{
         HamiltonianSystem,PseudoHamiltonianSystem,ConstrainedPseudoHamiltonianSystem
     };
-    ad_backend::Differentiation.AbstractADBackend=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
 )
-    return _pseudo_gradient(pseudo_hamiltonian(sys), ad_backend)
+    return _pseudo_gradient(pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
 end
 
 """
@@ -436,7 +441,9 @@ or, on a constrained flow, a
 [`CTFlows.Systems.ConstrainedPseudoHamiltonianVariableGradient`](@extref)
 `(t, x, p, u, μ, v) -> ∂H/∂v` at fixed `u` and `μ`.
 
-The `ad_backend` keyword selects the AD backend (default: the system's own backend).
+The `ad_backend` keyword selects the AD backend (default: the system's own backend): a
+strategy, or an ADTypes backend wrapped in a CPU strategy by
+[`CTBase.Differentiation.as_ad_backend`](@extref).
 
 See also: [`CTFlows.Systems.pseudo_hamiltonian_gradient`](@extref).
 """
@@ -444,9 +451,9 @@ function pseudo_variable_gradient(
     sys::Union{
         HamiltonianSystem,PseudoHamiltonianSystem,ConstrainedPseudoHamiltonianSystem
     };
-    ad_backend::Differentiation.AbstractADBackend=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
 )
-    return _pseudo_variable_gradient(pseudo_hamiltonian(sys), ad_backend)
+    return _pseudo_variable_gradient(pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
 end
 
 """

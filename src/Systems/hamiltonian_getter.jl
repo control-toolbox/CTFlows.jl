@@ -181,16 +181,15 @@ call signature matches the Hamiltonian's time and variable dependence traits.
 
 # Arguments
 - `h::Data.AbstractHamiltonian{TD, VD}`: The Hamiltonian with traits `TD` (time dependence) and `VD` (variable dependence).
-- `ad_backend::Differentiation.AbstractADBackend`: The AD backend to use (default: `__hvf_ad_backend()` = `Differentiation.DifferentiationInterface()`, the CPU default).
+- `ad_backend`: The AD backend to use (default: `__hvf_ad_backend()` = `Differentiation.DifferentiationInterface()`, the CPU default): a `Differentiation.AbstractADBackend` strategy, or an `ADTypes.AbstractADType` wrapped in a CPU strategy by [`CTBase.Differentiation.as_ad_backend`](@extref).
 - `inplace::Bool`: Whether to return an in-place functor (default: `__hvf_inplace()` = `false`).
 
 # Returns
 - `Data.HamiltonianVectorField`: The Hamiltonian vector field with correct traits matching the input Hamiltonian.
 
 # Notes
-- `ad_backend` must already be a fully-built strategy (e.g. from `Flow`'s registry-based routing,
-  or constructed directly as `Differentiation.DifferentiationInterface{Strategies.GPU}(...)`).
-  This function does not build or device-select a backend from a raw `ADTypes.AbstractADType`.
+- A raw `ADTypes.AbstractADType` always gives a CPU strategy. For a GPU backend, pass the
+  strategy itself, e.g. `Differentiation.DifferentiationInterface{Strategies.GPU}(...)`.
 - The functor call signature depends on the Hamiltonian's traits:
   - Autonomous/Fixed: `(x, p) -> (∂p, -∂x)` or `(dx, dp, x, p) -> nothing` (in-place)
   - NonAutonomous/Fixed: `(t, x, p) -> (∂p, -∂x)` or `(dx, dp, t, x, p) -> nothing` (in-place)
@@ -201,10 +200,11 @@ See also: [`CTFlows.Systems.HamiltonianSystem`](@extref), [`CTFlows.Systems.Hami
 """
 function hamiltonian_vector_field(
     h::Data.AbstractHamiltonian{TD,VD};
-    ad_backend::Differentiation.AbstractADBackend=__hvf_ad_backend(),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=__hvf_ad_backend(),
     inplace::Bool=__hvf_inplace(),
 ) where {TD<:Traits.TimeDependence,VD<:Traits.VariableDependence}
-    f = inplace ? HVFIpFunctor(h, ad_backend) : HVFOoPFunctor(h, ad_backend)
+    strategy = Differentiation.as_ad_backend(ad_backend)
+    f = inplace ? HVFIpFunctor(h, strategy) : HVFOoPFunctor(h, strategy)
     return Data.HamiltonianVectorField(
         f;
         is_autonomous=TD <: Traits.Autonomous,

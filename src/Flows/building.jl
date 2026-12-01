@@ -99,6 +99,9 @@ This constructor builds a complete Hamiltonian flow by:
   Options are automatically routed based on their names:
   - Backend options (e.g., `ad_backend`) → `:di` strategy
   - Integrator options (e.g., `reltol`, `abstol`, `alg`) → `:sciml` strategy
+  `ad_backend` also takes a ready-built `CTBase.Differentiation.AbstractADBackend`
+  strategy, used as the backend of the flow instead of being routed; its parameter must
+  match `method` (see [`CTFlows.Flows._check_backend_parameter`](@extref)).
   Pass `method=:gpu` to build the flow for GPU execution: the AD backend resolves to
   `DifferentiationInterface{GPU}` (whose default backend is `AutoMooncake`, which needs
   `using Mooncake`) and the integrator to `SciML{GPU}`; the flow must then be called on
