@@ -9,11 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ New Features
 
-- **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** (CTBase#672). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
-
-### 🐛 Bug Fixes
-
-- The docstrings link to `pseudo_hamiltonian` as `CTBase.Data.pseudo_hamiltonian`, the name recorded in the CTBase and CTModels inventories, instead of the unresolved `CTFlows.Systems.pseudo_hamiltonian` ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+- **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
 
 ### 🧪 Testing
 
@@ -21,7 +17,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 📦 Dependencies
 
-- CTBase `0.30.16`, for the `defaults` of `Plotting.Panel`.
+- CTBase `0.30.16`, for the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends.
+
+## [0.20.1] - 2026-11-30
+
+### 📚 Documentation
+
+- **The `@extref` links to `pseudo_hamiltonian` resolve in the published inventories**: thirteen
+  docstring links pointed to `CTFlows.Systems.pseudo_hamiltonian`, a name no inventory records,
+  so a documentation that includes them, such as OptimalControl's, failed on
+  `:external_cross_references`. They now link to the owner, `CTBase.Data.pseudo_hamiltonian`
+  ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+
+### ✅ Compatibility
+
+- No change: same `[compat]` bounds as 0.20.0.
 
 ## [0.20.0] - 2026-11-26
 

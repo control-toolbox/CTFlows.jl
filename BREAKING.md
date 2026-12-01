@@ -3,6 +3,11 @@
 This file lists breaking and near-breaking changes in CTFlows.jl since the last
 stable baseline, [0.8.23](CHANGELOG.md#0823---2026-04-06).
 
+## Non-breaking note (0.20.1)
+
+- **Documentation only**: the `@extref` links to `pseudo_hamiltonian` resolve in the published
+  inventories. **No breaking change**; no migration required.
+
 ## [0.20.0] - 2026-11-26
 
 - **A trajectory integrated backward is returned in increasing time**
