@@ -13,13 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
 
+- **`ad_backend=` takes both forms** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)):
+  - `Flow(…; ad_backend=b)` with a ready-built strategy `b` (an `AbstractADBackend`, such as `Differentiation.DifferentiationInterface(; ad_backend=…)`) uses `b` as the backend of the flow, instead of rejecting it as an invalid option type; an ADTypes value is routed as the `:ad_backend` option of the `:di` strategy, as before. The parameter of `b` must match `method`: a `DifferentiationInterface{GPU}` without `method=:gpu`, or a CPU strategy with it, raises an `IncorrectArgument`.
+  - `hamiltonian_vector_field`, `hamiltonian_gradient`, `variable_gradient`, `pseudo_hamiltonian_gradient` and `pseudo_variable_gradient` take an ADTypes value as well as a strategy; the ADTypes value is wrapped in a CPU strategy by `CTBase.Differentiation.as_ad_backend`.
+
 ### 🧪 Testing
 
 - The Plots and Makie extension tests check the precedence of the line width: default of 2 < keyword of `plot` < `*_style`.
+- `test_ad_backend_forms.jl`: `Flow(h)` and `Flow(h̃, law)` give the same flow with both forms of `ad_backend`, a GPU strategy is used with `method=:gpu`, a device mismatch is an error, an AD-free flow still rejects `ad_backend`, and the getters agree on both forms.
+
+### 📚 Documentation
+
+- *Optimal control flows* and *GPU flows*: `ad_backend` also takes a backend strategy, whose parameter must match `method`.
 
 ### 📦 Dependencies
 
-- CTBase `0.30.16`, for the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends.
+- CTBase `0.30.17`, for `Differentiation.as_ad_backend` (it also brings the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends of `0.30.16`).
+
+### ✅ Compatibility
+
+- **No breaking change**: `ad_backend=` accepts values it rejected before, and every call that worked gives the same result.
 
 ### ✅ Compatibility
 

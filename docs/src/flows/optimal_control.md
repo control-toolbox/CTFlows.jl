@@ -66,7 +66,10 @@ f = Flows.Flow(ocp; reltol=1e-10, abstol=1e-10)
 
 Keyword options are routed exactly as for `Flow(h::Data.AbstractHamiltonian)`:
 integrator options (`reltol`, `abstol`, `alg`, …) go to the SciML strategy, AD
-options (`ad_backend`) to the DifferentiationInterface strategy.
+options (`ad_backend`) to the DifferentiationInterface strategy. `ad_backend` also takes a
+ready-built strategy, such as `Differentiation.DifferentiationInterface(; ad_backend=…)`:
+the flow then uses it as its backend, and its parameter (`CPU` or `GPU`) must match the
+`method` of the flow (see [GPU flows](gpu.md)).
 
 ---
 

@@ -29,7 +29,7 @@ CTFlowsStaticArrays = ["StaticArrays"]
 [compat]
 ADTypes = "1"
 Aqua = "0.8"
-CTBase = "0.30.16"
+CTBase = "0.30.17"
 CTLie = "0.3"
 CTModels = "0.21.3"
 CTSolvers = "0.7.1"
