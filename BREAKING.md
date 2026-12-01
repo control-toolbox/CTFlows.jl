@@ -3,7 +3,7 @@
 This file lists breaking and near-breaking changes in CTFlows.jl since the last
 stable baseline, [0.8.23](CHANGELOG.md#0823---2026-04-06).
 
-## Non-breaking note (Unreleased)
+## Non-breaking note (0.20.2)
 
 - **The curves of a trajectory are thicker by default**: they are drawn with a width of 2, as in CTModels, instead of the default of the backend (1 with Plots, 1.5 with Makie). The width is a default of the case layer, given to the `defaults` of the panels and not to their style, so `plot(sol; linewidth=3)` overrides it and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie. **No breaking change**: no public signature, type or name changed, and a figure that sets its own width is unchanged; no migration required. A figure that relied on the width of the backend now has a width of 2: pass `linewidth=1` to `plot` to get the old width back with Plots.
 - **Requires CTBase 0.30.16**, for the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)).
