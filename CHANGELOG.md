@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CTBase `0.30.16`, for the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends.
 
+### ✅ Compatibility
+
+- **No breaking change**: no public signature, type or name changed. The `[compat]` of `CTBase` moves to `0.30.16`, which adds the `defaults` of `Plotting.Panel`. **Visible change**: the curves of a trajectory are drawn with a width of 2 by default, instead of the default of the backend (1 with Plots, 1.5 with Makie). See [BREAKING.md](BREAKING.md).
+
 ## [0.20.1] - 2026-11-30
 
 ### 📚 Documentation
