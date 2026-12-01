@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### ✨ New Features
+
+- **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
+
+### 🧪 Testing
+
+- The Plots and Makie extension tests check the precedence of the line width: default of 2 < keyword of `plot` < `*_style`.
+
+### 📦 Dependencies
+
+- CTBase `0.30.16`, for the `defaults` of `Plotting.Panel` and the precedence rule shared by the backends.
+
 ## [0.20.1] - 2026-11-30
 
 ### 📚 Documentation
