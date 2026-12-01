@@ -264,6 +264,15 @@ using Zygote: Zygote   # the package must be loaded: AutoZygote() is only a mark
 flow = Flows.Flow(h; ad_backend=ADTypes.AutoZygote())
 ```
 
+or give the backend strategy itself, built with its parameter. Its parameter must match the
+`method` of the flow, otherwise the constructor raises an `IncorrectArgument`:
+
+```julia
+using CTBase: Differentiation, Strategies
+gpu_backend = Differentiation.DifferentiationInterface{Strategies.GPU}(; ad_backend=ADTypes.AutoZygote())
+flow = Flows.Flow(h; ad_backend=gpu_backend, method=:gpu)
+```
+
 !!! warning "`AutoZygote` on device is not reliably predictable"
     Zygote works on device in many cases — but its behaviour was found to depend on the *call
     context*, not just on the function: the same Hamiltonian formula that drives a full device

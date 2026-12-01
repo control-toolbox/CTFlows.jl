@@ -12,6 +12,7 @@ This module defines the `AbstractSystem` type and its required methods:
 module Systems
 
 # 1. External-package imports (qualified, pollution-free)
+using ADTypes: ADTypes
 using DocStringExtensions: TYPEDEF, TYPEDSIGNATURES
 using GPUArraysCore: GPUArraysCore
 using CTBase: Core

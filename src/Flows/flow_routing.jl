@@ -218,15 +218,42 @@ function _route_flow_options(
     method=nothing,
     action_defs::Vector{<:Options.OptionDefinition}=Options.OptionDefinition[],
 )
-    return Orchestration.route_all_options(
+    instance, kw = _pop_backend_instance(ad_trait, kwargs)
+    routed = Orchestration.route_all_options(
         _flow_description(ad_trait, method),
         _flow_families(ad_trait),
         vcat(Options.OptionDefinition[_label_action_def()], action_defs),
-        (; kwargs...),
+        kw,
         flow_registry();
         source_mode=:description,
     )
+    return instance === nothing ? routed : merge(routed, (backend_instance=instance,))
 end
+
+"""
+$(TYPEDSIGNATURES)
+
+Split a ready-built AD backend strategy off a flow constructor's keyword arguments, giving
+`(backend, rest)`. With an AD-backed plan (`Traits.WithAD`), `ad_backend=b` where `b` is a
+[`CTBase.Differentiation.AbstractADBackend`](@extref) is the strategy itself (explicit
+mode, as a typed component of `solve`), not a value of the `:ad_backend` option of the
+`:di` strategy: it is popped before routing, and
+[`CTFlows.Flows._build_flow_components`](@extref) uses it in place of the backend it builds.
+An ADTypes value is left in place and routed as the option, as before
+(control-toolbox/CTBase.jl#676).
+
+Returns `(nothing, rest)` when there is no such strategy, and always for an AD-free plan
+(`Traits.WithoutAD`), where `ad_backend` stays an unknown option.
+
+See also: [`CTFlows.Flows._route_flow_options`](@extref), [`CTFlows.Flows._check_backend_parameter`](@extref).
+"""
+function _pop_backend_instance(::Type{Traits.WithAD}, kwargs)
+    nt = (; kwargs...)
+    b = get(nt, :ad_backend, nothing)
+    b isa Differentiation.AbstractADBackend || return nothing, nt
+    return b, Base.structdiff(nt, NamedTuple{(:ad_backend,)})
+end
+_pop_backend_instance(ad_trait, kwargs) = nothing, (; kwargs...)
 
 """
 $(TYPEDSIGNATURES)
@@ -378,7 +405,41 @@ function _build_flow_components(ad_trait, routed; method=nothing)
             getproperty(routed.strategies, family)...,
         )
     end
-    return NamedTuple{keys(families)}(built)
+    components = NamedTuple{keys(families)}(built)
+    haskey(routed, :backend_instance) || return components
+    b = routed.backend_instance
+    _check_backend_parameter(b, components.backend, method)
+    return merge(components, (backend=b,))
+end
+
+"""
+$(TYPEDSIGNATURES)
+
+Check that a ready-built AD backend strategy `b`, given as `ad_backend=b` to a flow
+constructor, runs on the device of the flow: its parameter (`CPU` or `GPU`) must be the one
+of the backend the flow builds from `method` (`:cpu` by default). A strategy without a
+parameter (`nothing`) is not checked.
+
+# Throws
+- [`CTBase.Exceptions.IncorrectArgument`](@extref): if the two parameters differ, e.g. a
+  `DifferentiationInterface{GPU}` given without `method=:gpu`.
+
+See also: [`CTFlows.Flows._pop_backend_instance`](@extref).
+"""
+function _check_backend_parameter(b, built, method)
+    pb = Strategies.parameter(typeof(b))
+    pf = Strategies.parameter(typeof(built))
+    (pb === nothing || pf === nothing || pb === pf) && return nothing
+    name(P) = P === Strategies.GPU ? ":gpu" : ":cpu"
+    throw(
+        Exceptions.IncorrectArgument(
+            "the AD backend strategy runs on another device than the flow";
+            got="ad_backend=$(nameof(typeof(b))){$(nameof(pb))}(…) with method=$(method === nothing ? ":cpu (default)" : repr(method))",
+            expected="a backend whose parameter matches the method of the flow",
+            suggestion="pass method=$(name(pb)), or build the backend with the parameter $(nameof(pf))",
+            context="Flow(…; ad_backend=strategy) — device check",
+        ),
+    )
 end
 
 """
