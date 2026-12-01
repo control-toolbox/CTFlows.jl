@@ -7,9 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### 🐛 Bug Fixes
+## [0.20.1] - 2026-11-30
 
-- The docstrings link to `pseudo_hamiltonian` as `CTBase.Data.pseudo_hamiltonian`, the name recorded in the CTBase and CTModels inventories, instead of the unresolved `CTFlows.Systems.pseudo_hamiltonian` ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+### 📚 Documentation
+
+- **The `@extref` links to `pseudo_hamiltonian` resolve in the published inventories**: thirteen
+  docstring links pointed to `CTFlows.Systems.pseudo_hamiltonian`, a name no inventory records,
+  so a documentation that includes them, such as OptimalControl's, failed on
+  `:external_cross_references`. They now link to the owner, `CTBase.Data.pseudo_hamiltonian`
+  ([#552](https://github.com/control-toolbox/CTFlows.jl/issues/552)).
+
+### ✅ Compatibility
+
+- No change: same `[compat]` bounds as 0.20.0.
 
 ## [0.20.0] - 2026-11-26
 
