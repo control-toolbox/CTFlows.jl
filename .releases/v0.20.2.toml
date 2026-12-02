@@ -1,0 +1,32 @@
+# The request of the release of CTFlows v0.20.2, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.20.2.md.
+
+[release]
+package = "CTFlows"
+version = "0.20.2"
+kind = "stable"
+mode = "autonomous"
+requested_by = "ocots"
+reference = "0.20.1"
+base = "478d431083b35add67d019ec942aca4980bf79fe"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "1e3c803"
+
+[facts]
+expected_version = "0.20.2"
+breaking = false
+feature = true
+rel4 = true
+rel7 = 2
+jump = "none"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "compat-CTBase"
+what = "`[compat]` of `CTBase`: `0.30.15` → `0.30.16`"
+verdict = "covered"
+note = "Cited in [Unreleased] under Dependencies: CTBase 0.30.16, for the defaults of Plotting.Panel and the precedence rule shared by the backends; the Compatibility section and BREAKING.md say so."

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.2] - 2026-12-01
+
 ### ✨ New Features
 
 - **The curves of a trajectory are drawn with a width of 2 by default, as in CTModels** ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)). The width is a default of the case layer, given to the `defaults` of the panels and not to their style: `plot(sol; linewidth=3)` overrides it, and `state_style=(linewidth=4,)` overrides both, with Plots and with Makie.
@@ -31,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### ✅ Compatibility
 
 - **No breaking change**: `ad_backend=` accepts values it rejected before, and every call that worked gives the same result.
+
+### ✅ Compatibility
+
+- **No breaking change**: no public signature, type or name changed. The `[compat]` of `CTBase` moves to `0.30.16`, which adds the `defaults` of `Plotting.Panel`. **Visible change**: the curves of a trajectory are drawn with a width of 2 by default, instead of the default of the backend (1 with Plots, 1.5 with Makie). See [BREAKING.md](BREAKING.md).
 
 ## [0.20.1] - 2026-11-30
 
