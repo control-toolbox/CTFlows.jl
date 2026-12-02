@@ -431,7 +431,7 @@ function _check_backend_parameter(b, built, method)
     pf = Strategies.parameter(typeof(built))
     (pb === nothing || pf === nothing || pb === pf) && return nothing
     name(P) = P === Strategies.GPU ? ":gpu" : ":cpu"
-    throw(
+    return throw(
         Exceptions.IncorrectArgument(
             "the AD backend strategy runs on another device than the flow";
             got="ad_backend=$(nameof(typeof(b))){$(nameof(pb))}(…) with method=$(method === nothing ? ":cpu (default)" : repr(method))",

@@ -375,7 +375,9 @@ See also: [`CTFlows.Systems.hamiltonian`](@extref), [`CTFlows.Systems.variable_g
 """
 function hamiltonian_gradient(
     sys::Union{HamiltonianSystem,PseudoHamiltonianSystem};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(
+        sys
+    ),
 )
     return HamiltonianGradient(hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
 end
@@ -395,9 +397,13 @@ See also: [`CTFlows.Systems.hamiltonian_gradient`](@extref).
 """
 function variable_gradient(
     sys::Union{HamiltonianSystem,PseudoHamiltonianSystem};
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(
+        sys
+    ),
 )
-    return HamiltonianVariableGradient(hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
+    return HamiltonianVariableGradient(
+        hamiltonian(sys), Differentiation.as_ad_backend(ad_backend)
+    )
 end
 
 """
@@ -426,9 +432,13 @@ function pseudo_hamiltonian_gradient(
     sys::Union{
         HamiltonianSystem,PseudoHamiltonianSystem,ConstrainedPseudoHamiltonianSystem
     };
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(
+        sys
+    ),
 )
-    return _pseudo_gradient(pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
+    return _pseudo_gradient(
+        pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend)
+    )
 end
 
 """
@@ -451,9 +461,13 @@ function pseudo_variable_gradient(
     sys::Union{
         HamiltonianSystem,PseudoHamiltonianSystem,ConstrainedPseudoHamiltonianSystem
     };
-    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(sys),
+    ad_backend::Union{Differentiation.AbstractADBackend,ADTypes.AbstractADType}=backend(
+        sys
+    ),
 )
-    return _pseudo_variable_gradient(pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend))
+    return _pseudo_variable_gradient(
+        pseudo_hamiltonian(sys), Differentiation.as_ad_backend(ad_backend)
+    )
 end
 
 """
