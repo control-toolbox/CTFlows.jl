@@ -37,7 +37,9 @@ const DI = Differentiation.DifferentiationInterface
 const CPU_STRATEGY = DI(; ad_backend=ADT)
 
 # harmonic oscillator: x(t) = x0 cos t + p0 sin t, p(t) = p0 cos t - x0 sin t
-const H = Data.Hamiltonian((x, p) -> 0.5 * (x[1]^2 + p[1]^2); is_autonomous=true, is_variable=false)
+const H = Data.Hamiltonian(
+    (x, p) -> 0.5 * (x[1]^2 + p[1]^2); is_autonomous=true, is_variable=false
+)
 const HP = Data.PseudoHamiltonian(
     (x, p, u) -> p[1] * x[2] + p[2] * u - u^2 / 2; is_autonomous=true, is_variable=false
 )
@@ -96,7 +98,8 @@ function test_ad_backend_forms()
             f_adt = Flows.Flow(H; ad_backend=ADT)
             f_str = Flows.Flow(H; ad_backend=CPU_STRATEGY)
             Test.@test Systems.backend(Flows.system(f_str)) === CPU_STRATEGY
-            Test.@test Differentiation.ad_backend(Systems.backend(Flows.system(f_adt))) === ADT
+            Test.@test Differentiation.ad_backend(Systems.backend(Flows.system(f_adt))) ===
+                ADT
             x0, p0, T = [1.0], [0.5], 1.0
             xa, pa = f_adt(0.0, x0, p0, T)
             xs, ps = f_str(0.0, x0, p0, T)
@@ -160,7 +163,9 @@ function test_ad_backend_forms()
             sys = Flows.system(f)
             g_adt = Systems.hamiltonian_gradient(sys; ad_backend=ADT)
             g_str = Systems.hamiltonian_gradient(sys; ad_backend=CPU_STRATEGY)
-            Test.@test all(g_adt(0.0, [1.0], [2.0], nothing) .≈ g_str(0.0, [1.0], [2.0], nothing))
+            Test.@test all(
+                g_adt(0.0, [1.0], [2.0], nothing) .≈ g_str(0.0, [1.0], [2.0], nothing)
+            )
 
             fp = Flows.Flow(HP, LAW)
             sp = Flows.system(fp)
@@ -169,7 +174,9 @@ function test_ad_backend_forms()
             args = (0.0, [-1.0, 0.0], [12.0, 6.0], 6.0, nothing)
             Test.@test all(pg_adt(args...) .≈ pg_str(args...))
 
-            Test.@test_throws TypeError Systems.hamiltonian_vector_field(H; ad_backend=:forwarddiff)
+            Test.@test_throws TypeError Systems.hamiltonian_vector_field(
+                H; ad_backend=:forwarddiff
+            )
         end
     end
 end
